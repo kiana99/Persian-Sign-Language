@@ -5,8 +5,8 @@
 </style></head>
 <body><header><small>مقدمه‌ای بر زبان اشاره ایرانی (اشارانی)</small><h1>آموزش تصویری متحرک زبان اشاره</h1><div>درس‌های ۳ تا ۶ · مرور واژه‌ها و جمله‌ها</div></header>
 <main><aside><div id="chapters"></div><input id="search" class="search" placeholder="جستجوی واژه..." aria-label="جستجوی واژه"><div id="items"></div></aside>
-<article><div class="topline"><span id="chapter"></span><span id="page"></span></div><h2 id="word"></h2><div class="visuals"><section class="panel"><h3>نقاشی مسیر حرکت</h3><div class="canvaswrap"><canvas id="canvas" width="360" height="300"></canvas><div class="static" id="static"><div><strong>مرجع تصویری</strong><p id="statictext">مسیر دقیق حرکت در متن مشخص نیست. از عکس کتاب استفاده کنید.</p></div></div></div><div class="hint">نمای روبه‌رو؛ دست راست اشاره‌کننده در سمت چپ تصویر است.</div></section><section class="panel"><h3>عکس اصلی کتاب</h3><div class="photoarea"><img id="photo" alt="عکس مرجع"></div><div class="hint">شکل دقیق انگشت‌ها و جهت کف دست را با عکس مقایسه کنید.</div><button id="fullphoto" style="display:none;margin:0 10px 10px">نمای کامل ردیف کتاب</button></section></div>
-<div class="controls"><button id="play" class="primary">⏸ توقف</button><button id="restart">↻ از ابتدا</button><label>سرعت <select id="speed"><option value=".55">آهسته</option><option value="1" selected>معمولی</option><option value="1.5">سریع</option></select></label><button id="prev">قبلی</button><button id="next">بعدی</button></div><div class="progress"><div id="progress"></div></div>
+<article><div class="topline"><span id="chapter"></span><span id="page"></span></div><h2 id="word"></h2><div class="visuals"><section class="panel"><h3>نقاشی مسیر حرکت</h3><div class="canvaswrap"><canvas id="canvas" width="1080" height="900"></canvas><div class="static" id="static"><div><strong>مرجع تصویری</strong><p id="statictext">مسیر دقیق حرکت در متن مشخص نیست. از عکس کتاب استفاده کنید.</p></div></div></div><div class="hint">نمای روبه‌رو؛ دست راست اشاره‌کننده در سمت چپ تصویر است.</div></section><section class="panel"><h3>عکس اصلی کتاب</h3><div class="photoarea"><img id="photo" alt="عکس مرجع"></div><div class="hint">شکل دقیق انگشت‌ها و جهت کف دست را با عکس مقایسه کنید.</div><button id="fullphoto" style="display:none;margin:0 10px 10px">نمای کامل ردیف کتاب</button></section></div>
+<div class="controls"><button id="play" class="primary">⏸ توقف</button><button id="restart">↻ از ابتدا</button><label>سرعت <select id="speed"><option value=".55">آهسته</option><option value="1" selected>معمولی</option><option value="1.5">سریع</option></select></label><button id="prev">قبلی</button><button id="next">بعدی</button></div><input type="range" dir="ltr" id="scrub" style="width:100%;accent-color:#206b5b" min="0" max="1000" value="0" aria-label="مرور حرکت">
 <div class="explain"><p id="instruction"></p><div id="face" class="face"></div><div id="depth" class="depth"></div></div><div id="sequence" class="seqbar"></div>
 <section class="phrase"><h3>جمله‌های کتاب</h3><div id="phrases"></div><p class="hint">با انتخاب جمله، اشاره‌های آن به ترتیب کتاب پخش می‌شوند؛ واژه‌های مرجع بدون حرکت، به صورت عکس نمایش داده می‌شوند.</p></section></article></main>
 <div class="note"><strong>راهنمای استفاده:</strong> این مجموعه آموزشی بر اساس عکس‌ها و توضیح‌های کتاب «مقدمه‌ای بر زبان اشاره ایرانی» تهیه شده است. حرکت‌ها شماتیک‌اند، نه اجرای تأییدشدهٔ زبان اشاره. عمق حرکت، چرخش کف دست، حالت دقیق انگشتان و حالات چهره ممکن است در نقاشی ساده کامل نباشند. برای این موارد حتماً عکس و متن را ملاک قرار دهید و با مربی یا فرد ناشنوا تمرین کنید. صفحات ۴۷ تا ۸۲ فایل PDF (۳۹ تا ۷۴ چاپی)؛ تمرین‌ها و مرورها حذف شده‌اند. بدون اینترنت کار می‌کند.</div>
@@ -35,7 +35,7 @@ const phrases=[
 [6,'خانهٔ عموی تو کجاست؟',['عمو','تو / شما','خانه','کجا؟']]
 ];
 const $=id=>document.getElementById(id), ctx=$('canvas').getContext('2d');
-let ch=3,idx=0,playing=true,elapsed=0,last=0,queue=null,qpos=0,shown=-1;
+let ch=3,idx=1,playing=true,elapsed=0,last=0,queue=null,qpos=0,shown=-1;
 const digit=x=>String(x).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
 function displayList(){ $('chapters').innerHTML='';for(let c=3;c<=6;c++){const b=document.createElement('button');b.className='chapter'+(ch===c?' active':'');b.textContent='درس '+digit(c)+' · '+chapters[c];b.onclick=()=>{ch=c;queue=null; const i=data.findIndex(x=>x.ch===c);select(i);};$('chapters').append(b)}
 $('items').innerHTML='';let q=$('search').value.trim().replace(/ي/g,'ی').replace(/ك/g,'ک');data.forEach((v,i)=>{if((q? !v.name.includes(q): v.ch!==ch))return;let b=document.createElement('button');b.className='entry'+(i===idx?' active':'');b.textContent=v.name;b.onclick=()=>{queue=null;select(i)};$('items').append(b)});$('phrases').innerHTML='';phrases.filter(p=>p[0]===ch).forEach(p=>{let b=document.createElement('button');b.textContent=p[1];b.onclick=()=>{queue=p[2].map(n=>data.findIndex(x=>x.name===n)).filter(i=>i>=0);qpos=0;select(queue[0]);playing=true;sync()};$('phrases').append(b)})}
@@ -48,24 +48,131 @@ $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
 function line(x1,y1,x2,y2,col,w){ctx.strokeStyle=col;ctx.lineWidth=w;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke()}
 function ellipse(x,y,rx,ry,col,stroke){ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fillStyle=col;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1.5;ctx.stroke()}}
 const skin='#edb78e',edge='#8b5840',shirt='#427a6d',shirtEdge='#2b554c';
-function arm(p,left){let sh=left?232:128, elbow=left?252:108;let ey=Math.max(p[1]+35,190);line(sh,150,elbow,ey,shirtEdge,27);line(sh,150,elbow,ey,shirt,23);line(elbow,ey,p[0],p[1]+10,shirtEdge,23);line(elbow,ey,p[0],p[1]+10,shirt,19)}
-function hand(p,left){ctx.save();ctx.translate(p[0],p[1]);ctx.rotate(p[3]*Math.PI/180);if(left)ctx.scale(-1,1);
-let s=p[2], open=[1,1,1,1], curled=[0,0,0,0];if(s==='index'||s==='hook'||s==='L')open=[1,0,0,0];if(s==='two'||s==='hook2')open=[1,1,0,0];if(s==='three')open=[1,1,0,0];if(s==='pinky')open=[0,0,0,1];if(s==='fist'||s==='pinch')open=curled;if(s==='ok')open=[0,1,1,1];if(s==='four')open=[1,1,1,1];
-ellipse(0,1,12,15,skin,edge);
-const xx=[-9,-3,3,9], lengths=[20,25,23,17];
-for(let i=0;i<4;i++){let x=xx[i], a=open[i]?lengths[i]:6, endx=x+(s==='cup'?(i-1.5)*2:0);if((s==='hook'&&i===0)||(s==='hook2'&&i<2))a=15;
-line(x,-5,endx,-8-a,edge,7);line(x,-5,endx,-8-a,skin,5);if((s==='hook'&&i===0)||(s==='hook2'&&i<2))line(endx,-8-a,endx+6,-5-a,skin,5)}
-if(s==='pinch'||s==='ok'){line(-9,6,-18,-3,edge,8);line(-9,6,-18,-3,skin,6);line(-18,-3,-9,-11,skin,6);ellipse(-9,-12,4,4,skin,edge)}
-else if(s==='L'||s==='three'||s==='open'||s==='cup'){line(-10,6,-23,-5,edge,8);line(-10,6,-23,-5,skin,6)}
-else if(s==='flat'){line(-10,6,-13,-10,edge,7);line(-10,6,-13,-10,skin,5)}
-else{line(-9,6,-3,-1,edge,8);line(-9,6,-3,-1,skin,6)}
+const mix=(a,b,t)=>a+(b-a)*t, ease=t=>t*t*(3-2*t), clamp=x=>Math.max(0,Math.min(1,x));
+const palm='p',back='b',side='s',up='u',down='d';
+function K(x,y,s='flat',a=0,o='b',z=1){return [x,y,s,a,o,z]}
+function set(i,r,l=null){Object.assign(data[i],{R:r,L:l})}
+function pair(i,r){set(i,r,r.map(([x,y,s,a,o,z])=>K(360-x,y,s,-a,o,z)))}
+function rep(a,b){return [a,b,a,b]}
+function hold(p,n){return Array(n).fill(p)}
+set(0,[K(131,83,'salute',28,'p'),K(96,100,'salute',3,'p')])
+set(1,[K(158,147,'gather',12,'b',1.18),K(157,201,'gather',9,'b',1.18)])
+Object.assign(data[1],{txt:'کف دست به سمت خودتان است و ناخن‌ها رو به مخاطب‌اند. دست را کمی پایین بیاورید و هم‌زمان انگشت‌ها را جمع کنید تا نوک هر پنج انگشت به هم برسد.',face:'لبخند بزنید و هم‌زمان سر را کمی به جلو بیاورید.'})
+function ask(i,a){set(i,[K(122,184,'cup',-a,'u'),K(133,183,'cup',a,'u'),K(122,184,'cup',-a,'u')])}
+ask(2,20);ask(11,14);ask(45,18);ask(51,38)
+pair(3,rep(K(156,220,'spread',58),K(146,170,'spread',52)))
+set(4,[K(166,127,'two',19,'b',.85),K(161,159,'two',7,'b',1.28)])
+for(let i of [5,6])set(i,[K(150,198,'flat',71),K(178,181,'flat',71)])
+set(7,[K(166,149,'chin',26),K(149,173,'chin',20)])
+set(8,[K(141,185,'point',83,'b',1.13),K(160,185,'point',83,'b',.84)])
+set(10,[K(143,171,'aim',0,'p',.86),K(141,163,'aim',0,'p',1.22)])
+set(12,[K(157,213,'point',90),K(157,168,'point',90)])
+set(14,[K(140,132,'double',59),K(114,104,'double',62)])
+set(15,rep(K(153,154,'point',22),K(163,148,'point',22)))
+set(16,[K(179,113,'flat',0,'s'),K(179,113,'flat',0,'s')])
+set(17,[K(174,167,'flat',86),K(174,225,'flat',86)])
+set(19,Array.from({length:13},(_,j)=>K(150+12*Math.sin(j*Math.PI/6),181-28*Math.cos(j*Math.PI/6),'spread',20+20*Math.sin(j*Math.PI/6),'s')),Array.from({length:13},(_,j)=>K(210-12*Math.sin(j*Math.PI/6),181+28*Math.cos(j*Math.PI/6),'spread',-20+20*Math.sin(j*Math.PI/6),'s')))
+set(20,[K(133,90,'point',42),K(134,117,'hook',26),K(134,168,'fist',8)])
+pair(21,[K(168,196,'flat',62,'b',1.23),K(172,174,'flat',62,'b',.93)])
+set(22,[K(162,138,'flat',34),K(162,168,'flat',34)])
+pair(23,[K(127,172,'spread',0,'d'),K(127,218,'spread',0,'d')])
+set(24,[K(148,173,'pinch',9,'u'),K(148,205,'pinch',9,'u')])
+set(25,[K(147,186,'aim',0,'p',.84),K(124,166,'aim',0,'p',1),K(98,185,'aim',0,'p',1.2)])
+set(26,[K(115,98,'cluster',32),K(133,82,'cluster',32)])
+for(let i=27;i<32;i++){let s=['point','two','three','four','spread'][i-27];set(i,[K(110,121,s,0,'p'),K(128,121,s,0,'p'),K(110,121,s,0,'p')])}
+set(32,[K(161,183,'pinch',92),K(161,183,'pinch',132),K(161,183,'pinch',92)],hold(K(193,184,'flat',0,'s'),3))
+set(34,[K(158,186,'flat',43),K(184,146,'flat',43,'b',1.17)],hold(K(189,211,'flat',-72,'u'),2))
+set(35,[K(129,221,'fist'),K(127,159,'spread')])
+set(36,[K(128,121,'point',-49),K(139,123,'point',108)])
+set(37,[K(123,111,'point',6),K(126,91,'point',52,'b',.85)])
+set(39,rep(K(151,204,'pinch',75),K(151,204,'point',75)),rep(K(212,165,'point',-16),K(212,165,'pinch',-16)))
+set(40,[K(126,109,'tri',0,'p'),K(126,167,'tri',0,'p')])
+set(41,[K(176,63,'hook',93),K(128,63,'hook',93)])
+set(42,[K(188,151,'ok',82),K(187,195,'ok',82)])
+pair(43,[K(160,171,'cup',71),K(131,147,'cup',65),K(109,158,'cup',70),K(88,126,'cup',74)])
+set(44,[K(134,165,'point',-48,'p'),K(104,144,'point',-63,'p')])
+set(46,rep(K(174,153,'fist',8),K(174,184,'fist',8)),hold(K(180,210,'fist',-80),4))
+for(let i of [47,49])set(i,[K(127,133,'point',-20,'p'),K(127,133,'point',20,'p'),K(127,133,'point',-20,'p')])
+set(48,rep(K(146,183,'point',58,'p'),K(155,201,'point',85,'p')),hold(K(198,199,'flat',-90,'s'),4))
+set(50,[K(147,189,'flat',90,'s'),K(177,178,'flat',90,'s')])
+set(54,[K(161,135,'flat',36),K(180,185,'flat',77)])
+function yes(i){set(i,[K(127,151,'flat',0,'p'),K(127,182,'flat',0,'d'),K(127,203,'flat',180,'b')])}
+yes(55);yes(62)
+set(56,[K(136,141,'two',0,'d'),K(136,205,'two',0,'d')])
+set(57,[K(128,153,'ok',0,'p',.95),K(128,151,'ok',0,'p',1.16)])
+set(58,[K(128,99,'point',39),K(124,145,'flat',0,'d'),K(124,191,'flat',0,'d')])
+set(59,[K(175,153,'fist'),K(180,195,'fist')],hold(K(193,212,'flat',-90,'s'),2))
+for(let i of [60,61]){let s=i===60?'pinky':'hook';set(i,[K(132,193,s,73),K(159,190,s,73)], [K(228,184,s,-82,'p'),K(201,184,s,-82,'p')])}
+set(63,[K(160,188,'fist',95),K(162,221,'flat',95,'u',1.16)])
+set(64,[K(130,87,'cup',130),K(130,87,'flat',130),K(130,87,'cup',130)])
+set(65,rep(K(125,43,'flat',76),K(151,57,'flat',76)))
+set(66,[K(121,222,'flat',0,'d'),K(121,222,'flat',0,'d')])
+pair(67,[K(127,192,'L',50),K(165,192,'L',50)])
+set(68,[K(200,179,'flat',75),K(150,179,'flat',75)])
+set(69,rep(K(169,137,'flat',74,'u'),K(169,170,'flat',74,'u')))
+for(let i of [70,71])set(i,[...data[i-2].R,...rep(K(119,68,'flat',75,'s'),K(119,105,'flat',75,'s'))])
+set(73,[K(151,146,'hook2',44),K(151,188,'hook2',44)])
+set(76,[K(145,184,'point',64),K(115,184,'point',-64)])
+set(77,[K(163,152,'flat',99),K(168,134,'flat',99),K(168,134,'cup',99),K(168,134,'flat',99)])
+set(78,[K(102,96,'flat',58,'s'),K(126,77,'flat',58,'s')])
+pair(79,Array.from({length:13},(_,i)=>K(140+15*Math.cos(i*Math.PI/6),193+15*Math.sin(i*Math.PI/6),'life',80+i*30,'p')))
+set(80,Array.from({length:9},(_,i)=>K(151+6*Math.cos(i*Math.PI/4),121+6*Math.sin(i*Math.PI/4),'lemon',42)))
+set(82,rep(K(127,144,'pinch',0,'b',.95),K(127,140,'pinch',14,'b',1.13)))
+set(86,[K(137,160,'point',-12,'p'),K(114,140,'point',-28,'p')])
+function sample(arr,t){
+if(!arr)return null;let u=t*(arr.length-1),i=Math.min(arr.length-2,Math.floor(u)),f=ease(u-i),a=arr[i],b=arr[i+1];
+return [mix(a[0],b[0],f),mix(a[1],b[1],f),a[2],mix(a[3],b[3],f),f<.5?a[4]:b[4],mix(a[5],b[5],f),b[2],f]}
+function stroke(points,w,color){ctx.beginPath();ctx.moveTo(...points[0]);for(let p of points.slice(1))ctx.lineTo(...p);ctx.lineJoin='round';ctx.lineCap='round';ctx.lineWidth=w;ctx.strokeStyle=color;ctx.stroke()}
+function curve(a,b,c,d,e,f,w=1.6,col=edge){ctx.beginPath();ctx.moveTo(a,b);ctx.quadraticCurveTo(c,d,e,f);ctx.strokeStyle=col;ctx.lineWidth=w;ctx.stroke()}
+function finger(s,i,g){
+let x=[-9,-3,3,9][i],len=[29,33,30,24][i],x2=x*(s==='spread'||s==='cup'||s==='gather'?1.9:s==='two'||s==='tri'?1.65:1);
+let a=[x,-6],b=[(x+x2)/2,-18],c=[x2,-len];
+if(s==='gather'||s==='cluster'){let k=s==='cluster'?1:g;b=[mix(b[0],x*.74,k),-17];c=[mix(c[0],x*.22,k),mix(c[1],-24,k)]}
+if(s==='cup'){b=[x*1.6,-14];c=[x*1.45,-19]}
+if(({point:1,hook:1,hook2:2,double:2,two:2,tri:2,three:3,L:1,life:2,chin:1,lemon:2,pinch:1,fist:0,aim:0}[s]??4)<=i||s==='pinky'&&i!==3){b=[x,-11];c=[x,-4]}
+if((i===0&&['hook','hook2','pinch','ok','chin','lemon','life'].includes(s))||(i===1&&['hook2','life','lemon'].includes(s))||s==='pinky'&&i===3){b=[x,-21];c=[s==='pinky'?2:s==='hook'?0:-15,-16]}
+if(s==='two'||s==='tri'){if(i===0)c=[-15,-30];if(i===1)c=[1,-32]}
+if(i===4){a=[-9,6];b=[-17,-2];c=[-21,-11]
+if(['ok','pinch','chin','lemon','life'].includes(s)){b=[-23,-6];c=[-15,-16]}
+else if(s==='cluster'||s==='gather'){let k=s==='cluster'?1:g;b=[mix(-20,-14,k),mix(-3,-11,k)];c=[mix(-25,-2,k),mix(-12,-24,k)]}
+else if(s==='L'){b=[-3,3];c=[10,-11]}else if(s==='tri')c=[-28,-5]
+else if(['flat','salute'].includes(s)){b=[-13,-1];c=[-13,-12]}
+else if(s!=='spread'&&s!=='cup'){b=[-12,0];c=[3,-5]}}
+return [a,b,c]}
+function hand(p,left,t){let [x,y,s,a,o,z,s2,f]=p;ctx.save();ctx.translate(x,y);ctx.rotate(a*Math.PI/180);let mirror=(left?-1:1)*(o==='p'||o==='u'?-1:1);ctx.scale(mirror*z,z)
+let g=ease(clamp((t-.05)/.86));let nail=o==='b'||o==='d',horizontal=o==='d'||o==='u';
+let fingers=Array.from({length:5},(_,i)=>{let b=finger(s2,i,g);return finger(s,i,g).map((v,j)=>v.map((q,k)=>mix(q,b[j][k],f)))})
+if(o==='s')ctx.scale(.53,1)
+if(horizontal&&Math.abs(a)<50)ctx.scale(1,o==='u'?.61:-.58)
+function digit(i){let pts=fingers[i],w=i===4?7:5.7;stroke(pts,w+1.6,edge);stroke(pts,w,skin);let [u,b,c]=pts;
+if(nail&&Math.hypot(c[0]-u[0],c[1]-u[1])>9){ctx.save();ctx.translate(...c);ctx.rotate(Math.atan2(c[1]-b[1],c[0]-b[0])+Math.PI/2);ellipse(0,1.3,1.94,2.7,'#ffe0cc');ctx.restore()}else if(!nail)line(b[0]-1.5,b[1],b[0]+1.5,b[1],'#ba7957',.75)}
+if(nail)digit(4)
+ellipse(0,1,13,14,skin,edge)
+for(let i of [3,2,1,0])digit(i)
+if(!nail){curve(-10,-2,-2,4,0,10,1,'#b57650');curve(-8,-3,1,-1,9,-3,1,'#b57650');digit(4)}
+if(s==='aim'){ellipse(-6,-6,5.5,6.1,skin,edge);ellipse(-6,-8,3,2.5,'#ffdfc8')}
 ctx.restore()}
-function path(poses,color){if(!poses||poses.length<2)return;ctx.save();ctx.setLineDash([5,5]);ctx.strokeStyle=color;ctx.lineWidth=2;ctx.beginPath();poses.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.stroke();ctx.setLineDash([]);let a=poses[poses.length-2],b=poses.at(-1),dx=b[0]-a[0],dy=b[1]-a[1];if(Math.hypot(dx,dy)>6){let t=Math.atan2(dy,dx);line(b[0],b[1],b[0]-10*Math.cos(t-.5),b[1]-10*Math.sin(t-.5),color,2);line(b[0],b[1],b[0]-10*Math.cos(t+.5),b[1]-10*Math.sin(t+.5),color,2)}ctx.restore()}
-function interp(arr,t){if(!arr)return null;if(arr.length===1)return arr[0];let pos=t*(arr.length-1),i=Math.min(arr.length-2,Math.floor(pos)),z=pos-i;z=z*z*(3-2*z);let a=arr[i],b=arr[i+1];return [a[0]+(b[0]-a[0])*z,a[1]+(b[1]-a[1])*z,z<.5?a[2]:b[2],a[3]+(b[3]-a[3])*z]}
-function draw(t){let v=data[idx];ctx.clearRect(0,0,360,300);ctx.fillStyle='#f7faf6';ctx.fillRect(0,0,360,300);if(!v.R)return;ctx.fillStyle='#e7eee6';ellipse(180,276,88,10,'#e1e9e1');
-ctx.beginPath();ctx.moveTo(145,134);ctx.quadraticCurveTo(180,146,215,134);ctx.quadraticCurveTo(244,138,248,172);ctx.lineTo(239,265);ctx.quadraticCurveTo(180,277,121,265);ctx.lineTo(112,172);ctx.quadraticCurveTo(116,138,145,134);ctx.fillStyle=shirt;ctx.fill();ctx.strokeStyle=shirtEdge;ctx.lineWidth=2;ctx.stroke();ellipse(180,130,17,18,skin,edge);
-ctx.save();ctx.translate(180,87);if(v.face.includes('مایل'))ctx.rotate(.09);ctx.translate(-180,-87);ellipse(180,84,38,47,skin,edge);ellipse(141,90,6,10,skin,edge);ellipse(219,90,6,10,skin,edge);ctx.fillStyle='#354641';ctx.beginPath();ctx.ellipse(180,63,38,30,0,Math.PI,0);ctx.lineTo(217,70);ctx.quadraticCurveTo(180,43,143,70);ctx.closePath();ctx.fill();let q=v.face.includes('پرسشی');let raised=v.face.includes('ابرو');line(156,74+(raised?-6:0),170,73+(q?5:0),edge,2);line(190,73+(q?5:0),204,74+(raised?-6:0),edge,2);ellipse(164,84,3,4,'#2d3430');ellipse(196,84,3,4,'#2d3430');line(180,88,177,101,edge,1.5);ctx.strokeStyle=edge;ctx.lineWidth=2;ctx.beginPath();if(v.face.includes('لبخند')){ctx.moveTo(168,108);ctx.quadraticCurveTo(180,123,192,108)}else{ctx.moveTo(172,111);ctx.lineTo(188,111)}ctx.stroke();ctx.restore();
-let r=interp(v.R,t),l=interp(v.L,t);if(!l)l=[235,265,'fist',180];arm(l,true);arm(r,false);path(v.R,'#bd6f2c');path(v.L,'#bd6f2c');hand(l,true);hand(r,false);if(v.depth){ctx.fillStyle='#2c5e54';ctx.font='12px Tahoma';ctx.textAlign='center';ctx.fillText('↗ '+v.depth,180,290)}}
-function loop(ms){if(!last)last=ms;let dt=Math.min(ms-last,80);last=ms;if(playing)elapsed+=dt*Number($('speed').value);let v=data[idx], dur=v.R?Math.max(2600, (v.R.length-1)*680+950):(v.seq>1?v.seq*1600:3000);if(v.seq>1){let stage=Math.min(v.seq-1,Math.floor(elapsed/dur*v.seq));if(stage!==shown){shown=stage;$('statictext').textContent='گام '+digit(stage+1)+' از '+digit(v.seq)+' · شکل '+['ط','ا','ر','ق'][stage]+' را در عکس، از راست به چپ دنبال کنید.'}}let t=Math.min(1,Math.max(0,(elapsed-350)/(dur-900)));draw(t);$('progress').style.width=Math.min(100,elapsed/dur*100)+'%';if(elapsed>=dur){if(queue){qpos++;if(qpos>=queue.length)qpos=0;select(queue[qpos])}else elapsed=0}requestAnimationFrame(loop)}
-select(0);requestAnimationFrame(loop);
+function arm(p,left){let [x,y,s,a]=p,rad=a*Math.PI/180,wx=x-9*Math.sin(rad),wy=y+9*Math.cos(rad);if(p[4]==='d'&&Math.abs(a)<50)wy=y-6;
+let sx=left?230:130,ex=(sx+wx)/2+(left?32:-32),ey=Math.min(262,Math.max(174,wy+43));
+if(p[2]==='rest'){ex=sx+(left?9:-9);ey=216}
+let pts=[[sx,154],[ex,ey],[wx,wy]];stroke(pts,25,shirtEdge);stroke(pts,21,shirt);if(s!=='rest')line(wx,wy, x,y,skin,13)}
+function face(t){let v=data[idx],question=v.face.includes('پرسشی')||(queue&&[45,47,49,11].includes(queue.at(-1))),greet=idx===1,tilt=[5,6,21,22,54,59,64].includes(idx),smile=[0,1,3,5,6,26,34,57,58,65,68,69,70,71,79].includes(idx),squint=[3,22,54].includes(idx);
+let k=.2+.8*ease(clamp(t*1.2)),lean=greet?k:question?1:0;
+ctx.save();ctx.translate(180,87+lean*5);ctx.scale(1+lean*.075,1+lean*.06);ctx.rotate(tilt?-.135*k:0);ctx.translate(-180,-87);
+ellipse(141,90,6,10,skin,edge);ellipse(219,90,6,10,skin,edge);ellipse(180,84,38,47,skin,edge)
+ctx.fillStyle='#354641';ctx.beginPath();ctx.ellipse(180,63,38,30,0,Math.PI,0);ctx.lineTo(217,70);ctx.quadraticCurveTo(180,43,143,70);ctx.closePath();ctx.fill()
+let raised=idx===6||idx===56||idx===58||greet,by=74-(raised?6*k:0),furrow=question&&!raised;
+for(let sign of [-1,1]){let x=180+sign*16;curve(x+sign*8,by-1,x,by-4,x-sign*7,by+(furrow?5:0),2.6,'#503a2e');ellipse(x,84,6,squint?1.8:3.9,'#fff6eb');ellipse(x,84,squint?1.9:2.8,squint?1.55:3.4,'#352f29');curve(x-6,84,x,84-(squint?4:8),x+6,84,1.15)}
+curve(180,89,174,101,181,100,1.3)
+if(smile){curve(168,108,180,118+5*k,192,108,2.1,'#884535');curve(169,109,180,112,191,109,1.1,'#884535')}
+else if(question||idx===58){let round=[47,45,58].includes(idx);ellipse(180,112,round?6:9,round?7:3.2,'#803e37');ellipse(180,110,round?4:7,1.45,'#fff4eb')}
+else curve(171,112,180,squint?108:113,189,112)
+ctx.restore()}
+function draw(t){let v=data[idx];ctx.save();ctx.scale(ctx.canvas.width/360,ctx.canvas.height/300);ctx.fillStyle='#f7faf6';ctx.fillRect(0,0,360,300);if(!v.R){ctx.restore();return}
+ellipse(180,276,88,9,'#e1e9e1');ctx.fillStyle=shirt;ctx.beginPath();ctx.moveTo(145,133);ctx.quadraticCurveTo(180,146,215,133);ctx.quadraticCurveTo(244,138,248,172);ctx.lineTo(239,265);ctx.quadraticCurveTo(180,277,121,265);ctx.lineTo(112,172);ctx.quadraticCurveTo(116,138,145,133);ctx.fill();ctx.strokeStyle=shirtEdge;ctx.lineWidth=2;ctx.stroke();ellipse(180,130,17,18,skin,edge);
+let r=sample(v.R,t),l=sample(v.L,t);if(!l)arm([243,268,'rest',180],true);face(t);if(l){arm(l,true);hand(l,true,t)}arm(r,false);hand(r,false,t);
+if(idx===1){ctx.save();ctx.translate(278,168);ellipse(0,0,57,57,'#fff','#b3cfc4');ctx.scale(1.7,1.7);hand([0,13,'gather',0,'b',1,'gather',0],false,t);ctx.restore();line(90,131,90,192,'#b9682c',2);line(85,185,90,192,'#b9682c',2);line(95,185,90,192,'#b9682c',2)}
+ctx.restore()}
+$('scrub').oninput=()=>{playing=false;sync();let v=data[idx], dur=v.R?([19,79,80].includes(idx)?3700:Math.max(idx===1?3500:2800, (v.R.length-1)*680+1050)):(v.seq>1?v.seq*1600:3000);elapsed=350+Number($('scrub').value)/1000*(dur-900)};function loop(ms){if(!last)last=ms;let dt=Math.min(ms-last,80);last=ms;if(playing)elapsed+=dt*Number($('speed').value);let v=data[idx], dur=v.R?([19,79,80].includes(idx)?3700:Math.max(idx===1?3500:2800, (v.R.length-1)*680+1050)):(v.seq>1?v.seq*1600:3000);if(v.seq>1){let stage=Math.min(v.seq-1,Math.floor(elapsed/dur*v.seq));if(stage!==shown){shown=stage;$('statictext').textContent='گام '+digit(stage+1)+' از '+digit(v.seq)+' · شکل '+['ط','ا','ر','ق'][stage]+' را در عکس، از راست به چپ دنبال کنید.'}}let t=Math.min(1,Math.max(0,(elapsed-350)/(dur-900)));draw(t);$('scrub').value=Math.round(1000*t);if(playing&&elapsed>=dur){if(queue){qpos++;if(qpos>=queue.length)qpos=0;select(queue[qpos])}else elapsed=0}requestAnimationFrame(loop)}
+select(1);requestAnimationFrame(loop);
 </script></body></html>
